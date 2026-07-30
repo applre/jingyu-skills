@@ -1,0 +1,101 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <!-- ===== Utility area (top-left) ===== -->
+    <mxCell id="util_box" value="工具 / 修复"
+      style="swimlane;startSize=24;fillColor=#F5F5F5;strokeColor=#666666;html=1;rounded=1;"
+      vertex="1" parent="1">
+      <mxGeometry x="40" y="40" width="200" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="util1" value="&lt;b&gt;扫描坏记录&lt;/b&gt;&lt;br&gt;run_scan.py"
+      style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=11;"
+      vertex="1" parent="util_box">
+      <mxGeometry x="20" y="36" width="160" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- ===== Entry point ===== -->
+    <mxCell id="entry" value="&lt;b&gt;用户请求&lt;/b&gt;&lt;br&gt;Requirement 输入"
+      style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;"
+      vertex="1" parent="1">
+      <mxGeometry x="380" y="60" width="160" height="60" as="geometry"/>
+    </mxCell>
+
+    <!-- ===== Phase 1 container ===== -->
+    <mxCell id="phase1" value="Phase 1 — 数据准备"
+      style="swimlane;startSize=24;fillColor=#FFF2CC;strokeColor=#D6B656;html=1;rounded=1;"
+      vertex="1" parent="1">
+      <mxGeometry x="300" y="160" width="320" height="200" as="geometry"/>
+    </mxCell>
+    <mxCell id="step1" value="&lt;b&gt;抓取数据&lt;/b&gt;&lt;br&gt;scrape.py&lt;br&gt;从 API 抓取原始数据"
+      style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;"
+      vertex="1" parent="phase1">
+      <mxGeometry x="80" y="40" width="160" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="step2" value="&lt;b&gt;清洗去噪&lt;/b&gt;&lt;br&gt;clean.py&lt;br&gt;去重 + 格式化"
+      style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;"
+      vertex="1" parent="phase1">
+      <mxGeometry x="80" y="120" width="160" height="70" as="geometry"/>
+    </mxCell>
+
+    <!-- ===== Decision point ===== -->
+    <mxCell id="d1" value="&lt;b&gt;用户确认&lt;/b&gt;&lt;br&gt;数据是否正确?"
+      style="rhombus;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;"
+      vertex="1" parent="1">
+      <mxGeometry x="390" y="400" width="140" height="100" as="geometry"/>
+    </mxCell>
+
+    <!-- ===== Phase 2 container ===== -->
+    <mxCell id="phase2" value="Phase 2 — 分析"
+      style="swimlane;startSize=24;fillColor=#FFF2CC;strokeColor=#D6B656;html=1;rounded=1;"
+      vertex="1" parent="1">
+      <mxGeometry x="300" y="540" width="320" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="step3" value="&lt;b&gt;分析处理&lt;/b&gt;&lt;br&gt;analyze.py&lt;br&gt;LLM 调用 + 聚类"
+      style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;"
+      vertex="1" parent="phase2">
+      <mxGeometry x="80" y="36" width="160" height="70" as="geometry"/>
+    </mxCell>
+
+    <!-- ===== Success output ===== -->
+    <mxCell id="output" value="&lt;b&gt;输出: report.html&lt;/b&gt;&lt;br&gt;最终报告"
+      style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;"
+      vertex="1" parent="1">
+      <mxGeometry x="390" y="700" width="160" height="60" as="geometry"/>
+    </mxCell>
+
+    <!-- ===== Error / escalation ===== -->
+    <mxCell id="error" value="&lt;b&gt;Escalate&lt;/b&gt;&lt;br&gt;数据异常&lt;br&gt;需人工介入"
+      style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;"
+      vertex="1" parent="1">
+      <mxGeometry x="620" y="420" width="140" height="60" as="geometry"/>
+    </mxCell>
+
+    <!-- ===== Edges ===== -->
+    <mxCell id="e1" edge="1" parent="1" source="entry" target="step1"
+      style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e2" edge="1" parent="1" source="step1" target="step2"
+      style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e3" edge="1" parent="1" source="step2" target="d1"
+      style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e4" value="确认" edge="1" parent="1" source="d1" target="step3"
+      style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e5" value="异常" edge="1" parent="1" source="d1" target="error"
+      style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B85450;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e6" edge="1" parent="1" source="step3" target="output"
+      style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>
