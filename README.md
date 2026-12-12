@@ -8,7 +8,6 @@
 
 | Category | Skill | 介绍 | 来源 | 评分 | 评测报告 |
 |----------|-------|------|------|------|----------|
-| info | [topic-collector](skills/topic-collector/) | AI 热点日报采集，从 PH/HN/博客等并行采集 | 自研 | 待评测 | [报告](reviews/topic-collector.md) |
 | visualization | [business-flow-diagram](skills/business-flow-diagram/) | 将 Skill、代码和业务流程转换为专业 draw.io 流程图 | 自研 | 待评测 | [报告](reviews/business-flow-diagram.md) |
 
 ### 职能
